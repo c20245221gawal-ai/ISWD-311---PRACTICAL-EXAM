@@ -1,46 +1,49 @@
-# Astro Starter Kit: Basics
+# Vigan Cultural Heritage & Tourism Guide
+
+A responsive, multi-page cultural heritage and tourism website for Vigan City, Ilocos Sur.
+
+## Technology
+
+- Astro
+- Tailwind CSS v4
+- HTML5, CSS3, JavaScript, and TypeScript
+- GSAP and ScrollTrigger
+- Persistent localStorage theme preference
+
+## Pages
+
+- `/` - Homepage
+- `/landmarks` - Historic landmarks
+- `/festivals` - Cultural festivals
+- `/visit` - Visitor guide
+
+## Local Development
+
+Requirements: Node.js 22.23.4 or later.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Production Build
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+The production output is written to `dist/`.
 
-## 🧞 Commands
+## Vercel Deployment
 
-All commands are run from the root of the project, from a terminal:
+1. Push this project to a GitHub repository.
+2. Import the repository in Vercel.
+3. Keep the framework preset as **Astro**.
+4. Use `npm run build` as the build command.
+5. The project includes `@astrojs/vercel` and a Vercel adapter configuration.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+No GitHub push or deployment is performed automatically.
+# ISWD-311---PRACTICAL-EXAM
