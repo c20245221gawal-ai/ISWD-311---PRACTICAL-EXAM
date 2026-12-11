@@ -1,0 +1,22 @@
+---
+import type { Landmark } from "../data/landmarks";
+interface Props { landmark: Landmark; index: number }
+const { landmark, index } = Astro.props;
+---
+
+<article class="destination-card">
+  <a class="destination-image" href="/landmarks" aria-label={`Explore ${landmark.name}`}>
+    <img src={landmark.image} alt={landmark.alt} loading={index < 3 ? "eager" : "lazy"} width="800" height="560" />
+    <span>{String(index + 1).padStart(2, "0")}</span>
+  </a>
+  <div class="destination-content">
+    <p class="card-kicker">{landmark.category}</p>
+    <h3>{landmark.name}</h3>
+    <p>{landmark.description}</p>
+    <dl>
+      <div><dt>Location</dt><dd>{landmark.location}</dd></div>
+      <div><dt>Why visit</dt><dd>{landmark.highlights.join(". ")}.</dd></div>
+    </dl>
+    <a class="text-link" href="/landmarks">Explore details <span aria-hidden="true">→</span></a>
+  </div>
+</article>

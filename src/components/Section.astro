@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  centered?: boolean;
+  className?: string;
+}
+const { eyebrow, title, description, centered = false, className = "" } = Astro.props;
+---
+
+<section class:list={["content-section", { centered }, className]}>
+  <div class="section-shell">
+    {(eyebrow || title || description) &&
+      <header class="section-heading">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {title && <h2>{title}</h2>}
+        {description && <p class="section-description">{description}</p>}
+      </header>
+    }
+    <slot />
+  </div>
+</section>

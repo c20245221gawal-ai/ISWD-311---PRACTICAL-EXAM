@@ -1,0 +1,24 @@
+---
+import type { Festival } from "../data/festivals";
+interface Props { festival: Festival; index: number }
+const { festival, index } = Astro.props;
+---
+
+<article class="festival-card reveal">
+  <div class="festival-image">
+    <img src={festival.image} alt={festival.alt} loading={index < 2 ? "eager" : "lazy"} width="900" height="600" />
+  </div>
+  <div class="festival-content">
+    <p class="festival-period">Usual period: <strong>{festival.usualPeriod}</strong></p>
+    <h2>{festival.name}</h2>
+    <p class="festival-description">{festival.description}</p>
+    <h3>Activities</h3>
+    <ul>
+      {festival.activities.map((activity) => <li>{activity}</li>)}
+    </ul>
+    <h3>Important highlights</h3>
+    <div class="highlight-tags">
+      {festival.highlights.map((highlight) => <span>{highlight}</span>)}
+    </div>
+  </div>
+</article>

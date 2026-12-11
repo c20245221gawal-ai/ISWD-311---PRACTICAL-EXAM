@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { travelMethods, travelPeriods, transportation, visitorEtiquette } from "../data/visitorInfo";
+import { landmarks } from "../data/landmarks";
+---
+
+<BaseLayout title="Visitor Guide | Vigan Guide" description="Plan practical, respectful travel to Vigan City and explore its heritage destinations.">
+  <PageHeader
+    eyebrow="PLAN YOUR JOURNEY"
+    title="VISITOR GUIDE"
+    subtitle="Plan your unforgettable cultural journey through Vigan City."
+  />
+
+  <Section eyebrow="GETTING HERE" title="How to Get to Vigan">
+    <div class="info-grid">
+      {travelMethods.map((method, index) => (
+        <article class="info-card reveal">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{method.title}</h3>
+          <p>{method.description}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="SEASONAL PLANNING" title="Best Time to Visit" className="tinted-section">
+    <div class="period-grid">
+      {travelPeriods.map((item) => (
+        <article class="period-card reveal">
+          <h3>{item.period}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="MOVING AROUND" title="Local Transportation">
+    <div class="transport-list reveal">
+      {transportation.map((item) => <span>{item}</span>)}
+    </div>
+  </Section>
+
+  <Section eyebrow="OFFICIAL INFORMATION" title="Tourism Information" className="tourism-note">
+    <div class="notice reveal">
+      <p><strong>For updated travel and visitor information:</strong></p>
+      <p>Please contact the official Vigan City Government tourism office for updated visitor information.</p>
+    </div>
+  </Section>
+
+  <Section eyebrow="CURATED EXPERIENCES" title="Tourist Destinations" centered>
+    <div class="suggested-grid">
+      {landmarks.slice(0, 4).map((landmark) => (
+        <a class="suggested-card reveal" href="/landmarks">
+          <img src={landmark.image} alt={landmark.alt} width="600" height="420" loading="lazy" />
+          <div><h3>{landmark.name}</h3><p>{landmark.location}</p></div>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="TRAVEL RESPONSIBLY" title="Travel Tips">
+    <ul class="visitor-tips">
+      {visitorEtiquette.slice(0, 4).map((tip) => <li class="reveal">{tip}</li>)}
+    </ul>
+  </Section>
+
+  <Section eyebrow="SEND A MESSAGE" title="Tourism Inquiry">
+    <div class="inquiry-layout">
+      <div class="inquiry-copy reveal">
+        <p>Planning a heritage visit or have a general question about Vigan?</p>
+        <p>Use this form to send a question to the Vigan tourism team.</p>
+        <ul>
+          {visitorEtiquette.slice(0, 4).map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+      <div class="reveal"><ContactForm /></div>
+    </div>
+  </Section>
+</BaseLayout>

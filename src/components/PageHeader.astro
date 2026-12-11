@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+}
+const { eyebrow = "VIGAN, ILOCOS SUR", title, subtitle } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <p class="eyebrow page-eyebrow">{eyebrow}</p>
+    <h1 class="page-title">{title}</h1>
+    <p class="page-subtitle">{subtitle}</p>
+  </div>
+</header>

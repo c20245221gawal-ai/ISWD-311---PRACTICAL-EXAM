@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import { landmarks } from "../data/landmarks";
+---
+
+<BaseLayout title="Historic Landmarks | Vigan Guide" description="Explore seven historic landmarks and cultural destinations in Vigan and nearby Bantay.">
+  <PageHeader
+    eyebrow="ARCHITECTURE & HISTORY"
+    title="HISTORIC LANDMARKS"
+    subtitle="Discover the timeless architecture and historical treasures of Vigan."
+  />
+  <Section>
+    <div class="destination-grid">
+      {landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+    </div>
+  </Section>
+</BaseLayout>

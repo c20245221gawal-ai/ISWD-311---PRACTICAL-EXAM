@@ -1,0 +1,57 @@
+<form class="contact-form" data-contact-form action="/api/contact" method="POST" novalidate>
+  <div class="honeypot" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+      <input id="full-name" name="fullName" type="text" autocomplete="name" required />
+      <small class="field-error" data-error-for="fullName"></small>
+    </div>
+    <div class="form-field">
+      <label for="email">Email Address <span aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <small class="field-error" data-error-for="email"></small>
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="subject">Subject <span aria-hidden="true">*</span></label>
+    <input id="subject" name="subject" type="text" required />
+    <small class="field-error" data-error-for="subject"></small>
+  </div>
+  <div class="form-field">
+    <label for="message">Message <span aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+    <small class="field-error" data-error-for="message"></small>
+  </div>
+  <button class="submit-button" type="submit">SUBMIT INQUIRY</button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  form?.addEventListener("submit", (event) => {
+    const fullName = form.querySelector<HTMLInputElement>('[name="fullName"]');
+    const email = form.querySelector<HTMLInputElement>('[name="email"]');
+    const subject = form.querySelector<HTMLInputElement>('[name="subject"]');
+    const message = form.querySelector<HTMLTextAreaElement>('[name="message"]');
+    const website = form.querySelector<HTMLInputElement>('[name="website"]');
+    if (!fullName || !email || !subject || !message || !website) return;
+
+    let valid = true;
+
+    const setError = (name: string, field: HTMLInputElement | HTMLTextAreaElement, message: string) => {
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (error) error.textContent = message;
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+      if (message) valid = false;
+    };
+
+    setError("fullName", fullName, fullName.value.trim() ? "" : "Please enter your full name.");
+    setError("email", email, email.validity.valid && email.value.trim() ? "" : "Please enter a valid email address.");
+    setError("subject", subject, subject.value.trim() ? "" : "Please enter a subject.");
+    setError("message", message, message.value.trim() ? "" : "Please enter a message.");
+
+    if (!valid || website.value.trim()) event.preventDefault();
+  });
+</script>

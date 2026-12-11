@@ -1,11 +1,70 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Vigan Cultural Heritage & Tourism Guide"
+  description="Explore Vigan City's historic landmarks, cultural festivals, traditions, and practical visitor information."
+>
+  <section class="hero-section" style="--hero-image: url('/images/hero-vigan.jpg')">
+    <div class="hero-overlay"></div>
+    <div class="hero-shell">
+      <p class="eyebrow hero-eyebrow">ILOCOS SUR · PHILIPPINES</p>
+      <h1 class="hero-title">Vigan City:<br /><em>Where Heritage Lives.</em></h1>
+      <p class="hero-subtitle">Discover centuries of history, timeless architecture, traditional weaving, and the vibrant cultural celebrations of Ilocos Sur.</p>
+      <a class="hero-cta" href="/landmarks">EXPLORE VIGAN <span aria-hidden="true">→</span></a>
+      <p class="hero-location"><span></span> ILOCOS SUR - PHILIPPINES</p>
+    </div>
+  </section>
+
+  <Section eyebrow="DISCOVER OUR HERITAGE" title="A Journey Through Time" description="Vigan City preserves a remarkable blend of Filipino, Spanish, and Asian cultural influences. Its historic streets, ancestral houses, traditional crafts, and community festivals tell the story of generations." centered>
+    <div class="heritage-feature reveal">
+      <img src="/images/landmarks/calle-crisologo.jpg" alt="Preserved ancestral houses along Calle Crisologo in Vigan" width="1200" height="700" loading="lazy" />
+      <div class="heritage-feature-copy">
+        <p class="eyebrow">A UNESCO WORLD HERITAGE CITY</p>
+        <h3>Walk through<br />living history.</h3>
+      </div>
+    </div>
+  </Section>
+
+  <Section eyebrow="FEATURED HIGHLIGHTS" title="Experience Vigan" centered>
+    <div class="highlight-grid">
+      <a class="highlight-card reveal" href="/landmarks">
+        <span class="highlight-number">01</span>
+        <h3>Historic Landmarks</h3>
+        <p>Explore architectural treasures, ancestral homes, and sacred heritage spaces.</p>
+        <span class="text-link">Discover landmarks →</span>
+      </a>
+      <a class="highlight-card reveal" href="/festivals">
+        <span class="highlight-number">02</span>
+        <h3>Cultural Festivals</h3>
+        <p>Experience community traditions, local arts, food, and vibrant celebrations.</p>
+        <span class="text-link">Discover festivals →</span>
+      </a>
+      <a class="highlight-card reveal" href="/visit">
+        <span class="highlight-number">03</span>
+        <h3>Visitor Guide</h3>
+        <p>Plan a respectful and rewarding journey through Vigan's heritage district.</p>
+        <span class="text-link">Plan your visit →</span>
+      </a>
+    </div>
+  </Section>
+
+  <Section title="Explore More" centered>
+    <div class="explore-grid">
+      <a class="explore-card reveal" href="/landmarks">
+        <img src="/images/landmarks/calle-crisologo.jpg" alt="Calle Crisologo in Vigan" width="700" height="500" loading="lazy" />
+        <div><p>01 · HERITAGE</p><h3>Historic Landmarks</h3><span>Explore the architectural treasures of Vigan. →</span></div>
+      </a>
+      <a class="explore-card reveal" href="/festivals">
+        <img src="/images/festivals/binatbatan-festival.jpg" alt="Performers at the Binatbatan Festival" width="700" height="500" loading="lazy" />
+        <div><p>02 · CELEBRATION</p><h3>Cultural Festivals</h3><span>Experience the traditions and celebrations of the city. →</span></div>
+      </a>
+      <a class="explore-card reveal" href="/visit">
+        <img src="/images/landmarks/plaza-salcedo.jpg" alt="Plaza Salcedo in Vigan" width="700" height="500" loading="lazy" />
+        <div><p>03 · TRAVEL</p><h3>Visitor Guide</h3><span>Plan your cultural journey through Vigan. →</span></div>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

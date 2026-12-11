@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals";
+import { visitorEtiquette } from "../data/visitorInfo";
+---
+
+<BaseLayout title="Cultural Festivals | Vigan Guide" description="Celebrate Vigan's traditions, festivals, arts, food, and community culture.">
+  <PageHeader
+    eyebrow="TRADITIONS & CELEBRATIONS"
+    title="CULTURAL FESTIVALS"
+    subtitle="Experience the vibrant traditions, celebrations, and cultural identity of Vigan."
+  />
+  <Section>
+    <div class="festival-grid">
+      {festivals.map((festival, index) => <FestivalCard festival={festival} index={index} />)}
+    </div>
+  </Section>
+  <Section eyebrow="BE A MINDFUL VISITOR" title="Visitor Etiquette & Travel Tips" centered>
+    <ol class="etiquette-grid">
+      {visitorEtiquette.map((tip, index) => (
+        <li class="reveal"><span>{String(index + 1).padStart(2, "0")}</span><p>{tip}</p></li>
+      ))}
+    </ol>
+  </Section>
+</BaseLayout>
